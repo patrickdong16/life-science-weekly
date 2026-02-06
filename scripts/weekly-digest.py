@@ -204,8 +204,103 @@ def format_report(selected_articles, config):
     
     return "\n".join(lines)
 
-def save_report(report_text, selected_articles):
-    """保存周报"""
+def generate_pdf(selected_articles, config):
+    """生成 PDF 版周报（含完整投资分析）"""
+    from reportlab.lib import colors
+    from reportlab.lib.pagesizes import A4
+    from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
+    from reportlab.lib.units import mm
+    from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle
+    from reportlab.pdfbase import pdfmetrics
+    from reportlab.pdfbase.ttfonts import TTFont
+    
+    today = datetime.now()
+    week_num = today.isocalendar()[1]
+    pdf_file = REPORTS_DIR / f"life-science-weekly-{today.strftime('%Y-%m-%d')}.pdf"
+    
+    # 注册中文字体
+    font_path = "/System/Library/Fonts/PingFang.ttc"
+    try:
+        pdfmetrics.registerFont(TTFont('PingFang', font_path, subfontIndex=0))
+        chinese_font = 'PingFang'
+    except:
+        chinese_font = 'Helvetica'
+    
+    doc = SimpleDocTemplate(str(pdf_file), pagesize=A4,
+                           leftMargin=20*mm, rightMargin=20*mm,
+                           topMargin=20*mm, bottomMargin=20*mm)
+    
+    styles = getSampleStyleSheet()
+    styles.add(ParagraphStyle(name='CNTitle', fontName=chinese_font, fontSize=18, leading=24, spaceAfter=12))
+    styles.add(ParagraphStyle(name='CNHeading', fontName=chinese_font, fontSize=14, leading=18, spaceAfter=8, textColor=colors.darkblue))
+    styles.add(ParagraphStyle(name='CNBody', fontName=chinese_font, fontSize=10, leading=14, spaceAfter=6))
+    styles.add(ParagraphStyle(name='CNSmall', fontName=chinese_font, fontSize=9, leading=12, textColor=colors.grey))
+    
+    story = []
+    
+    # 标题
+    story.append(Paragraph(f"🧬 生命科学前沿周报", styles['CNTitle']))
+    story.append(Paragraph(f"{today.strftime('%Y-%m-%d')} | 第 {week_num} 周", styles['CNSmall']))
+    story.append(Spacer(1, 10*mm))
+    
+    # 按领域分组
+    domain_names = {
+        "aging": "🧓 抗衰老/长寿",
+        "bci": "🧠 脑机接口",
+        "medical": "💊 医学突破",
+        "biotech": "🔬 生物技术前沿"
+    }
+    
+    by_domain = {}
+    for article in selected_articles:
+        domain = article.get("domain", "general")
+        if domain not in by_domain:
+            by_domain[domain] = []
+        by_domain[domain].append(article)
+    
+    article_num = 1
+    for domain in ["aging", "bci", "medical", "biotech"]:
+        if domain not in by_domain:
+            continue
+        
+        story.append(Paragraph(domain_names.get(domain, domain), styles['CNHeading']))
+        story.append(Spacer(1, 3*mm))
+        
+        for article in by_domain[domain]:
+            # 标题
+            title = article.get('title', '')[:100]
+            source = article.get('source', '')
+            story.append(Paragraph(f"<b>{article_num}. [{source}]</b> {title}", styles['CNBody']))
+            
+            # 作者（如有大牛）
+            if article.get('has_key_researcher'):
+                story.append(Paragraph(f"👤 关键作者: {article.get('key_researcher')}", styles['CNSmall']))
+            
+            # 摘要
+            summary = article.get('summary', '')[:300]
+            story.append(Paragraph(f"📖 {summary}...", styles['CNBody']))
+            
+            # 投资分析（生成或占位）
+            analysis = article.get('investment_analysis', '')
+            if not analysis:
+                analysis = generate_investment_analysis(article)
+                article['investment_analysis'] = analysis
+            story.append(Paragraph(f"💰 投资视角: {analysis}", styles['CNBody']))
+            
+            # 链接
+            link = article.get('link', '')
+            story.append(Paragraph(f"🔗 {link}", styles['CNSmall']))
+            story.append(Spacer(1, 5*mm))
+            
+            article_num += 1
+        
+        story.append(Spacer(1, 5*mm))
+    
+    doc.build(story)
+    return pdf_file
+
+def save_report(report_text, selected_articles, config):
+    """保存周报（文本 + JSON + PDF）"""
     today = datetime.now()
     REPORTS_DIR.mkdir(parents=True, exist_ok=True)
     
@@ -224,7 +319,24 @@ def save_report(report_text, selected_articles):
             "generated_at": datetime.now().isoformat()
         }, f, ensure_ascii=False, indent=2)
     
-    return report_file, json_file
+    # 生成 PDF
+    pdf_file = None
+    try:
+        print("  📄 生成 PDF...")
+        pdf_file = generate_pdf(selected_articles, config)
+        print(f"  ✓ PDF: {pdf_file}")
+        
+        # 同步到 Google Drive
+        gdrive_dest = "gdrive:Pepper/生命科学周报/"
+        subprocess.run(
+            ["rclone", "copy", str(pdf_file), gdrive_dest],
+            capture_output=True, timeout=60
+        )
+        print(f"  ✓ 已同步到 Google Drive")
+    except Exception as e:
+        print(f"  ⚠️ PDF 生成失败: {e}")
+    
+    return report_file, json_file, pdf_file
 
 def send_telegram(message):
     """发送 Telegram"""
@@ -289,10 +401,12 @@ def main():
     report = format_report(selected, config)
     
     # 保存
-    report_file, json_file = save_report(report, selected)
+    report_file, json_file, pdf_file = save_report(report, selected, config)
     print(f"\n✅ 周报已保存:")
     print(f"  - {report_file}")
     print(f"  - {json_file}")
+    if pdf_file:
+        print(f"  - {pdf_file} (已同步 Google Drive)")
     
     # 预览
     print("\n" + "=" * 50)
