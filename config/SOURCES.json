@@ -1,0 +1,118 @@
+{
+  "version": "1.0",
+  "updated": "2026-02-06",
+  "sources": {
+    "tier_s": {
+      "weight": 5,
+      "description": "顶级期刊主刊",
+      "feeds": [
+        {"name": "Nature", "url": "https://www.nature.com/nature.rss", "tags": ["general"]},
+        {"name": "Science", "url": "https://www.science.org/rss/current.xml", "tags": ["general"]},
+        {"name": "Cell", "url": "https://www.cell.com/cell/rss", "tags": ["general"]}
+      ]
+    },
+    "tier_a": {
+      "weight": 4,
+      "description": "顶级期刊子刊 - 医学/生物技术/神经科学",
+      "feeds": [
+        {"name": "Nature Medicine", "url": "https://www.nature.com/nm.rss", "tags": ["medical"]},
+        {"name": "Nature Biotechnology", "url": "https://www.nature.com/nbt.rss", "tags": ["biotech"]},
+        {"name": "Nature Aging", "url": "https://www.nature.com/nataging.rss", "tags": ["aging"]},
+        {"name": "Nature Neuroscience", "url": "https://www.nature.com/neuro.rss", "tags": ["neuro", "bci"]},
+        {"name": "Nature Methods", "url": "https://www.nature.com/nmeth.rss", "tags": ["methods"]},
+        {"name": "Nature Communications", "url": "https://www.nature.com/ncomms.rss", "tags": ["general"]},
+        {"name": "NEJM", "url": "https://www.nejm.org/action/showFeed?jc=nejm&type=etoc&feed=rss", "tags": ["medical"]},
+        {"name": "Lancet", "url": "https://www.thelancet.com/rssfeed/lancet_current.xml", "tags": ["medical"]},
+        {"name": "Science Translational Medicine", "url": "https://www.science.org/action/showFeed?type=etoc&feed=rss&jc=stm", "tags": ["medical"]}
+      ]
+    },
+    "tier_b": {
+      "weight": 3,
+      "description": "Cell 子刊 + Science 子刊",
+      "feeds": [
+        {"name": "Cell Stem Cell", "url": "https://www.cell.com/cell-stem-cell/rss", "tags": ["aging", "regen"]},
+        {"name": "Neuron", "url": "https://www.cell.com/neuron/rss", "tags": ["neuro", "bci"]},
+        {"name": "Cell Metabolism", "url": "https://www.cell.com/cell-metabolism/rss", "tags": ["aging", "metabolism"]},
+        {"name": "Cell Reports", "url": "https://www.cell.com/cell-reports/rss", "tags": ["general"]},
+        {"name": "Cell Reports Medicine", "url": "https://www.cell.com/cell-reports-medicine/rss", "tags": ["medical"]},
+        {"name": "Science Advances", "url": "https://www.science.org/action/showFeed?type=etoc&feed=rss&jc=sciadv", "tags": ["general"]}
+      ]
+    },
+    "tier_c": {
+      "weight": 2,
+      "description": "专业期刊",
+      "feeds": [
+        {"name": "PNAS", "url": "https://www.pnas.org/rss/current.xml", "tags": ["general"]},
+        {"name": "eLife", "url": "https://elifesciences.org/rss/recent.xml", "tags": ["general"]},
+        {"name": "Aging Cell", "url": "https://onlinelibrary.wiley.com/feed/14749726/most-recent", "tags": ["aging"]},
+        {"name": "GeroScience", "url": "https://link.springer.com/search.rss?facet-journal-id=11357", "tags": ["aging"]},
+        {"name": "npj Aging", "url": "https://www.nature.com/npjamd.rss", "tags": ["aging"]},
+        {"name": "Journal of Neural Engineering", "url": "https://iopscience.iop.org/journal/rss/1741-2552", "tags": ["bci"]},
+        {"name": "Brain Stimulation", "url": "https://www.brainstimjrnl.com/rss", "tags": ["neuro", "bci"]},
+        {"name": "EMBO Journal", "url": "https://www.embopress.org/feed/14602075", "tags": ["general"]}
+      ]
+    },
+    "tier_d": {
+      "weight": 1,
+      "description": "预印本",
+      "feeds": [
+        {"name": "bioRxiv Neuroscience", "url": "https://connect.biorxiv.org/biorxiv_xml.php?subject=neuroscience", "tags": ["neuro", "bci"]},
+        {"name": "bioRxiv Cell Biology", "url": "https://connect.biorxiv.org/biorxiv_xml.php?subject=cell_biology", "tags": ["general"]},
+        {"name": "bioRxiv Genetics", "url": "https://connect.biorxiv.org/biorxiv_xml.php?subject=genetics", "tags": ["general"]},
+        {"name": "medRxiv", "url": "https://connect.medrxiv.org/medrxiv_xml.php?subject=all", "tags": ["medical"]}
+      ]
+    },
+    "tier_industry": {
+      "weight": 3,
+      "description": "产业动态",
+      "feeds": [
+        {"name": "STAT News", "url": "https://www.statnews.com/feed/", "tags": ["industry", "medical"]},
+        {"name": "Endpoints News", "url": "https://endpts.com/feed/", "tags": ["industry", "biotech"]},
+        {"name": "FDA Press", "url": "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/press-releases/rss.xml", "tags": ["regulatory"]},
+        {"name": "FierceBiotech", "url": "https://www.fiercebiotech.com/rss/xml", "tags": ["industry", "biotech"]}
+      ]
+    }
+  },
+  "domains": {
+    "aging": {
+      "name": "🧓 抗衰老/长寿",
+      "keywords_high": ["longevity", "aging reversal", "reverse aging", "lifespan extension", "senolytic", "senolytics", "epigenetic clock", "biological age", "telomere", "telomerase", "NAD+", "NMN", "rapamycin", "metformin aging", "yamanaka factors", "cellular reprogramming", "rejuvenation"],
+      "keywords_medium": ["aging", "longevity gene", "healthspan", "sirtuin", "autophagy", "mitochondr", "stem cell aging", "age-related"]
+    },
+    "bci": {
+      "name": "🧠 脑机接口",
+      "keywords_high": ["brain-computer interface", "BCI", "neural interface", "Neuralink", "Synchron", "brain implant", "neural prosthetic", "neuroprosthesis", "brain-machine", "neural decoding", "thought-to-text", "paralysis restore"],
+      "keywords_medium": ["neural recording", "brain stimulation", "deep brain", "ECoG", "intracortical", "neural signal"]
+    },
+    "medical": {
+      "name": "💊 医学突破",
+      "keywords_high": ["cure", "first-in-human", "phase III success", "FDA approved", "breakthrough therapy", "gene therapy", "CRISPR therapy", "CAR-T", "mRNA vaccine", "mRNA therapy", "regenerative medicine"],
+      "keywords_medium": ["clinical trial", "phase II", "remission", "treatment", "therapeutic"]
+    },
+    "biotech": {
+      "name": "🔬 生物技术前沿",
+      "keywords_high": ["CRISPR", "base editing", "prime editing", "synthetic biology", "cell engineering", "organoid", "organ-on-chip", "xenotransplant", "pig organ"],
+      "keywords_medium": ["genome editing", "protein engineering", "biosensor", "cell therapy"]
+    }
+  },
+  "strong_signals": {
+    "description": "强信号 - 直接入选，不进 AI 筛选",
+    "patterns": [
+      "cover story", "editor's choice", "breakthrough of the year",
+      "FDA approv", "EMA approv", "breakthrough therapy designation",
+      "first-in-human", "first in human", "phase III positive", "phase 3 positive",
+      "cure", "cured", "complete remission", "disease-free",
+      "Nobel", "paradigm shift"
+    ]
+  },
+  "key_researchers": {
+    "aging": ["David Sinclair", "Aubrey de Grey", "Shinya Yamanaka", "Juan Carlos Izpisua Belmonte", "Steve Bhattacharya", "Vittorio Bhattacharya", "Matt Kaeberlein", "Nir Barzilai", "Cynthia Kenyon", "Brian Kennedy"],
+    "bci": ["Krishna Shenoy", "Edward Chang", "Leigh Hochberg", "Thomas Oxley", "John Donoghue", "Miguel Nicolelis"],
+    "gene_therapy": ["Jennifer Doudna", "Feng Zhang", "David Liu", "Emmanuelle Charpentier", "George Church"]
+  },
+  "key_institutions": [
+    "Harvard Medical School", "MIT", "Stanford Medicine", "Broad Institute",
+    "Salk Institute", "Calico", "Altos Labs", "Buck Institute",
+    "NIH", "Neuralink", "Synchron", "UCSF", "Johns Hopkins"
+  ]
+}
